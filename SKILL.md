@@ -180,7 +180,7 @@ rather than trusting that the stylesheet loaded:
 
 | File | What it holds |
 |---|---|
-| `fonts.json` | the index: 129 families, the 58 with Arabic, their real weights, and 12 Arabic+Latin pairs |
+| `fonts.json` | the index: 130 families, the 58 with Arabic, their real weights, and 12 Arabic+Latin pairs |
 | `pick.py` | the picker — use cases, filters, ready-to-paste CSS and font stacks |
 | `build.py`, `index.html` | an optional visual specimen page of the whole index |
 

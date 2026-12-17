@@ -5,7 +5,7 @@ Every Arabic-capable family on Google Fonts, described and sorted, in one JSON f
 Google Fonts has no filter that answers "which of these actually have Arabic glyphs, what weights does each
 ship, and what is this one good for?" — so this is that list, built by hand.
 
-- **129 families** — all **58** Google families with Arabic coverage, plus 71 Latin families worth pairing with them.
+- **130 families** — all **58** Google families with Arabic coverage, plus 72 Latin families worth pairing with them.
 - Every weight and italic per family, so `@import` lines are correct the first time.
 - A `kind` for each Arabic family: `naskh`, `kufi`, `ruqaa`, `nastaliq`, `sans`, `display`, `mono`, `fun`.
 - **12 Arabic + Latin pairs** that actually work together.
