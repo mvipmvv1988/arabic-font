@@ -2064,7 +2064,7 @@
    "repo": "aliftype/astrolabe",
    "ver": "1.00",
    "file": "Astrolabe.ttf",
-   "d": "geometric Kufic built on angles, the most legible of the four",
+   "d": "geometric Kufic built on angles, the most legible of the calligraphic revivals",
    "u": "logos, stamps, short headlines, anything that must read at a glance"
   },
   {
@@ -2085,6 +2085,65 @@
    "file": "RanaKufi.otf",
    "d": "Fatimid Kufic with ornamented terminals; still at version 0.002",
    "u": "ornamental titling and marks, not body text"
+  },
+  {
+   "f": "Firjar",
+   "k": "kufi",
+   "w": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+   ],
+   "b": 1,
+   "ax": {
+    "wght": [
+     100,
+     800
+    ],
+    "wdth": [
+     75,
+     125
+    ]
+   },
+   "lic": "OFL-1.1",
+   "repo": "Mestaratype/Firjar",
+   "ver": "2.971",
+   "file": "Firjar[wdth,wght].ttf",
+   "d": "contemporary Kufic-inspired sans, eight weights across five widths, with Latin",
+   "u": "headlines and body text, bilingual branding, anywhere a modern Kufic voice fits"
+  },
+  {
+   "f": "Unixel",
+   "k": "display",
+   "w": [
+    400
+   ],
+   "b": 1,
+   "lic": "OFL-1.1",
+   "repo": "MDarvishi5124/Unixel",
+   "ver": "1.0",
+   "file": "unixel-Regular.ttf",
+   "d": "a pixel font whose Arabic still joins correctly, with Latin to match",
+   "u": "games, retro interfaces, terminal and 8-bit styling in Arabic"
+  },
+  {
+   "f": "Arabic Honorifics",
+   "k": "symbols",
+   "w": [
+    400
+   ],
+   "lic": "CC-BY-4.0",
+   "repo": "eraduz/ArabicHonorificsComplete",
+   "ver": "1.000",
+   "file": "ArabicHonorificsComplete-Regular.otf",
+   "d": "61 Islamic honorific ligatures drawn in ornamented Thuluth",
+   "u": "the honorifics in Islamic text: ﷺ ﷻ ﷽ and the rest",
+   "n": "This is a symbol font, not a text font: it has 63 glyphs and no ordinary Arabic or Latin letters at all. Its characters live in the Arabic Presentation Forms-A block (U+FDF0-FDFD), so set it as a fallback AFTER your text font and the browser will take only those characters from it: font-family: \"Amiri\", \"Arabic Honorifics\", serif;"
   }
  ]
 }

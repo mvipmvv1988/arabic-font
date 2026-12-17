@@ -6,7 +6,7 @@ Google Fonts has no filter that answers "which of these actually have Arabic gly
 ship, and what is this one good for?" — so this is that list, built by hand.
 
 - **130 families** — all **58** Google families with Arabic coverage, plus 72 Latin families worth pairing with them.
-- **4 calligraphic faces Google doesn't host** — manuscript and geometric Kufic you download and self-host, with a mashq axis instead of a bold, under AGPL-3.0.
+- **7 faces Google doesn't host** — manuscript and geometric Kufic with a mashq axis instead of a bold, a modern Kufic variable family, a pixel face, and the Islamic honorific ligatures. Self-hosted; AGPL-3.0, OFL-1.1 or CC BY 4.0, stated per font.
 - Every weight and italic per family, so `@import` lines are correct the first time.
 - A `kind` for each Arabic family: `naskh`, `kufi`, `ruqaa`, `nastaliq`, `sans`, `display`, `mono`, `fun`.
 - **12 Arabic + Latin pairs** that actually work together.

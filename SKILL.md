@@ -1,6 +1,6 @@
 ---
 name: arabic-fonts
-description: Choose and wire up the right Arabic webfont, and get Arabic typography right in CSS. Use this skill whenever a design, page, app, slide, poster, subtitle, chart or video will show Arabic (or Persian/Farsi, Urdu, Kurdish, Pashto) text — even when the user never says "font". Also use it when Arabic text renders in the wrong face, falls back to a system font, looks cramped or blurry, when picking a font to pair with a Latin one for a bilingual layout, or when deciding between naskh, kufi, ruqaa, nastaliq and sans for Arabic. Most Google Fonts have no Arabic glyphs at all, so Arabic silently falls back and the design breaks; this skill carries the index of the 58 that actually do, with their real weights, plus four self-hosted calligraphic Kufic faces for Quranic and historical work, and the RTL rules that differ from Latin.
+description: Choose and wire up the right Arabic webfont, and get Arabic typography right in CSS. Use this skill whenever a design, page, app, slide, poster, subtitle, chart or video will show Arabic (or Persian/Farsi, Urdu, Kurdish, Pashto) text — even when the user never says "font". Also use it when Arabic text renders in the wrong face, falls back to a system font, looks cramped or blurry, when picking a font to pair with a Latin one for a bilingual layout, or when deciding between naskh, kufi, ruqaa, nastaliq and sans for Arabic. Most Google Fonts have no Arabic glyphs at all, so Arabic silently falls back and the design breaks; this skill carries the index of the 58 that actually do, with their real weights, plus seven self-hosted faces Google does not serve — calligraphic Kufic for Quranic and historical work, a modern Kufic variable family, a pixel face, and the Islamic honorific ligatures — and the RTL rules that differ from Latin.
 license: MIT
 ---
 
@@ -178,30 +178,39 @@ rather than trusting that the stylesheet loaded:
 
 ## 6. When Google Fonts isn't enough: the faces you host yourself
 
-Google Fonts has no real calligraphic Kufic. If the brief is a Qur'anic page, a
-museum title, a historical mark or anything that should look written rather than
-typeset, the index carries four faces that Google does not serve. Run
-`python pick.py --self` to list them, or name one to get its CSS.
+Google Fonts has no real calligraphic Kufic, no pixel Arabic and no Islamic
+honorifics. For a Qur'anic page, a museum title, a game, or anything that should
+look written rather than typeset, the index carries seven faces that Google does
+not serve. Run `python pick.py --self` to list them, or name one to get its CSS.
 
 They work differently from everything above, in three ways that matter:
 
 - **You ship the file.** There is no `<link>`. Download the release named in the
   entry, put the file next to your CSS and write the `@font-face` yourself — the
   picker prints it. Keep the licence file beside the font.
-- **There is no bold. There is mashq.** These faces have one weight and a
-  variable axis called `MSHQ`, which stretches the connecting strokes between
-  letters — the kashida a calligrapher draws to emphasise a word or fill a line.
-  Use `font-variation-settings: "MSHQ" <n>` for emphasis instead of
-  `font-weight: 700`, which would only fake a bold and thicken the joins
+- **Check the licence per font; they are not all the same.** Four of the Kufic
+  revivals (Raqq, Qashib, Astrolabe, Rana Kufi) are AGPL-3.0, a copyleft licence
+  rather than the OFL: fine on a page or in a design, but keep the licence file,
+  credit the source repository, and a font you modify stays AGPL. Firjar and
+  Unixel are plain OFL-1.1. The honorifics font is CC BY 4.0, so it needs a
+  credit. The picker prints the obligation with the font; when a client's legal
+  team wants only permissive licences, stay in the Google Fonts index.
+- **On the calligraphic four there is no bold. There is mashq.** They have one
+  weight and a variable axis called `MSHQ`, which stretches the connecting
+  strokes between letters — the kashida a calligrapher draws to emphasise a word
+  or fill a line. Use `font-variation-settings: "MSHQ" <n>` for emphasis instead
+  of `font-weight: 700`, which would only fake a bold and thicken the joins
   unevenly. Raise it slowly: half the range already reads as a banner, not as
-  text. Some of them also carry `SPAC` (spacing that keeps the joins) and `jstf`
-  (the font stretches words to justify a line) — real typographic controls, not
-  decoration.
-- **The licence is copyleft, not OFL.** All four are AGPL-3.0. Using them on a
-  page or in a design is fine; keep the licence file, credit the source
-  repository, and if you modify the font your modified font stays AGPL too. When
-  a client's legal team needs a permissive licence, stay in the Google Fonts
-  index, where almost everything is OFL.
+  text. Some also carry `SPAC` (spacing that keeps the joins) and `jstf` (the
+  font stretches words to justify a line) — real typographic controls, not
+  decoration. Firjar is the exception on this shelf: it is an ordinary variable
+  family with `wght` and `wdth`, so it takes a normal `font-weight`.
+
+One of the seven is not a text font at all. **Arabic Honorifics** holds 63
+glyphs and no ordinary letters: the ligatures ﷺ ﷻ ﷽ and the rest, which live in
+the Arabic Presentation Forms-A block. Set it *after* your text font in the
+stack and the browser takes only those characters from it. Set it as the page
+font and you get nothing.
 
 Two more things about this shelf, learned by rendering them rather than reading
 about them:
@@ -221,11 +230,11 @@ about them:
 
 | File | What it holds |
 |---|---|
-| `fonts.json` | the index: 130 families, the 58 with Arabic, their real weights, 12 Arabic+Latin pairs, and 4 self-hosted calligraphic faces |
+| `fonts.json` | the index: 130 families, the 58 with Arabic, their real weights, 12 Arabic+Latin pairs, and 7 self-hosted faces |
 | `pick.py` | the picker — use cases, filters, ready-to-paste CSS and font stacks |
 | `build.py`, `index.html` | an optional visual specimen page of the whole index |
 
 The font files themselves are not in here. The 58 are served by Google Fonts,
 each under its own licence — almost all SIL OFL, which permits commercial use.
-The four in section 6 you download from the repositories the index names, under
-AGPL-3.0.
+The seven in section 6 you download from the repositories the index names,
+under AGPL-3.0, OFL-1.1 or CC BY 4.0 — the picker says which, per font.

@@ -23,7 +23,7 @@ packed = src.replace(LOADER, "DATA = json.loads(FONTS)  # inlined for Agensi\n")
             .replace('"""\nimport argparse', '"""\nFONTS = r""" ' + data + ' """\nimport argparse')
 
 # the packaged copy ships one script with the index inside it, not three files
-TABLE = """| `fonts.json` | the index: 130 families, the 58 with Arabic, their real weights, 12 Arabic+Latin pairs, and 4 self-hosted calligraphic faces |
+TABLE = """| `fonts.json` | the index: 130 families, the 58 with Arabic, their real weights, 12 Arabic+Latin pairs, and 7 self-hosted faces |
 | `pick.py` | the picker — use cases, filters, ready-to-paste CSS and font stacks |
 | `build.py`, `index.html` | an optional visual specimen page of the whole index |"""
 skill = HERE.joinpath("SKILL.md").read_text(encoding="utf-8")

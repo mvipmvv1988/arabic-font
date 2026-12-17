@@ -97,55 +97,81 @@ AXES = {
     "SPAC": "letter spacing, built into the font so the joins survive it",
     "jstf": "justification: the font stretches words to fill a line",
     "ASCD": "ascender height, for stacking ornamented lines",
+    "wght": "weight, the ordinary one",
+    "wdth": "width, from condensed to expanded",
+}
+
+# What each licence actually asks of you, in one paragraph.
+LICENCES = {
+    "AGPL-3.0": (
+        "AGPL-3.0 is a copyleft licence, not the OFL. Using the font on a page or\n"
+        "in a design is fine, but keep the licence file with it and credit the\n"
+        "source. If you modify the font, your modified font must stay AGPL too.\n"
+        "When a client needs a permissive licence, pick an OFL family from the\n"
+        "Google Fonts index instead."),
+    "OFL-1.1": (
+        "OFL-1.1, the same licence almost every Google font uses: free for\n"
+        "commercial work, keep the licence file with the font, and don't sell the\n"
+        "font on its own."),
+    "CC-BY-4.0": (
+        "CC BY 4.0: free for commercial work as long as you credit the author.\n"
+        "Put the credit where your project keeps its attributions, and keep the\n"
+        "licence file with the font."),
 }
 
 
 def show_self(f):
     """A face you host yourself: the @font-face, the axes, and the licence."""
+    ws = f["w"]
     print(f"\n{f['f']}")
     print("-" * len(f["f"]))
     print(f"script family : {f['k']}")
-    print(f"licence       : {f['lic']}   (NOT the OFL every Google font uses)")
+    print(f"licence       : {f['lic']}")
     print(f"source        : github.com/{f['repo']}, release {f['ver']}")
     print(f"file to ship  : {f['file']}")
     print(f"what it is    : {f['d']}")
     print(f"use it for    : {f['u']}")
-    print("weights       : 400 only — there is no bold cut")
+    print(f"real weights  : {', '.join(str(w) for w in ws)}"
+          + ("   (one weight — there is no bold cut)" if ws == [400] else ""))
+    print(f"covers Latin  : {'yes' if f.get('b') else 'no'}")
     if f.get("ax"):
-        print("\nvariable axes (this is how you emphasise, instead of faking a bold):")
+        print("\nvariable axes:")
         for tag, (lo, hi) in f["ax"].items():
             print(f"  {tag:5} {lo} .. {hi}   {AXES.get(tag, '')}")
+        if "MSHQ" in f["ax"]:
+            print("  ^ with no weight axis, mashq is how this face emphasises.")
+    if f.get("n"):
+        print(f"\nnote: {f['n']}")
 
+    fmt = "opentype" if f["file"].endswith(".otf") else "truetype"
+    rng = f"{min(ws)} {max(ws)}" if len(ws) > 1 else str(ws[0])
     print(f"""
 /* Google Fonts does not serve this family, so download the release above,
    put the file beside your CSS, and declare it yourself. */
 @font-face {{
   font-family: "{f['f']}";
-  src: url("/fonts/{f['file']}") format("{'opentype' if f['file'].endswith('.otf') else 'truetype'}");
-  font-weight: 400;
+  src: url("/fonts/{f['file']}") format("{fmt}");
+  font-weight: {rng};
   font-display: swap;
 }}
 
-font-family: "{f['f']}", sans-serif;
+{f'font-family: "Amiri", "{f["f"]}", serif;   /* a symbol font goes LAST */'
+ if f["k"] == "symbols" else f'font-family: "{f["f"]}", sans-serif;'}
 line-height: 1.7;
 letter-spacing: 0;   /* never track Arabic — it breaks the joins */""")
     if "MSHQ" in f.get("ax", {}):
         lo, hi = f["ax"]["MSHQ"]
         print(f'font-variation-settings: "MSHQ" {hi // 5};'
               f"   /* mashq: {lo} is unstretched, {hi} draws a long kashida.")
-        print(f"                                        Half the range is already a")
-        print(f"                                        banner — raise it slowly. */")
-    print(f"""
+        print("                                        Half the range is already a")
+        print("                                        banner — raise it slowly. */")
+    if not f.get("b") and f["k"] != "symbols":
+        print(f"""
 {f['f']} has no Latin glyphs. For bilingual text put a Latin family first:
-font-family: "Inter", "{f['f']}", sans-serif;
-
-{f['lic']} is a copyleft licence, not the OFL. Using the font on a page or in
-a design is fine, but keep the licence file with it and credit
-github.com/{f['repo']}. If you modify the font, your modified font must stay
-under {f['lic']} too. When a client needs a permissive licence, pick an OFL
-family from the Google Fonts index instead.
-
-check it renders: {SAMPLE}""")
+font-family: "Inter", "{f['f']}", sans-serif;""")
+    print("\n" + LICENCES.get(f["lic"], f"Licence: {f['lic']}. Read it before shipping."))
+    print("\ncheck it renders: "
+          + ("ﷺ ﷻ ﷽ ﷴ" if f["k"] == "symbols" else SAMPLE))
 
 
 def show_font(f, latin=None):
@@ -226,11 +252,10 @@ def main():
     elif a.selfhosted:
         print("\nFree Arabic faces Google Fonts does not host")
         print("-" * 44)
-        print("These are calligraphic revivals, one weight each, with a mashq axis")
-        print("instead of a bold. You download the file and ship it yourself, and")
-        print("their licence is copyleft, not the OFL. Name one to get its CSS.\n")
+        print("You download the file and ship it yourself. Check the licence column:")
+        print("these are not all OFL. Name one to get its CSS and its obligation.\n")
         for f in SELF:
-            print(f"  {f['k']:6} {f['f']:12} {f['lic']:10} {f['d']}")
+            print(f"  {f['k']:8} {f['f']:18} {f['lic']:10} {f['d']}")
     elif a.font:
         f = find(a.font)
         if f:
@@ -259,10 +284,14 @@ def _selftest():
                    "&display=swap"), url
     assert find("Inter")["s"] == "en"       # Latin families are findable for --with
     assert find("Nonesuch Font") is None
-    assert len(SELF) == 4, len(SELF)
+    assert len(SELF) == 7, len(SELF)
     raqq = find("Raqq")
     assert raqq["lic"] == "AGPL-3.0" and "MSHQ" in raqq["ax"]
     assert "lic" not in find("Cairo")       # a Google family never claims a licence
+    firjar = find("Firjar")                 # not every self-hosted face is AGPL,
+    assert firjar["lic"] == "OFL-1.1"       # one weight, or Arabic-only
+    assert firjar["w"] == [100, 200, 300, 400, 500, 600, 700, 800] and firjar["b"] == 1
+    assert all(f["lic"] in LICENCES for f in SELF), "a licence with no stated obligation"
     print("ok")
 
 
