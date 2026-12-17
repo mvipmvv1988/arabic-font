@@ -6,6 +6,7 @@ Google Fonts has no filter that answers "which of these actually have Arabic gly
 ship, and what is this one good for?" — so this is that list, built by hand.
 
 - **130 families** — all **58** Google families with Arabic coverage, plus 72 Latin families worth pairing with them.
+- **4 calligraphic faces Google doesn't host** — manuscript and geometric Kufic you download and self-host, with a mashq axis instead of a bold, under AGPL-3.0.
 - Every weight and italic per family, so `@import` lines are correct the first time.
 - A `kind` for each Arabic family: `naskh`, `kufi`, `ruqaa`, `nastaliq`, `sans`, `display`, `mono`, `fun`.
 - **12 Arabic + Latin pairs** that actually work together.
@@ -33,6 +34,7 @@ python pick.py --use ui             # candidates for one use case
 python pick.py --kind naskh         # a whole script family
 python pick.py "Reem Kufi"          # one font: real weights and ready CSS
 python pick.py Cairo --with Inter   # a bilingual font stack, built correctly
+python pick.py --self               # the four you host yourself
 ```
 
 **The page** — open `index.html`. Live samples in every family, filter by script and kind, search,

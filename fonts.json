@@ -1996,5 +1996,95 @@
    "d": "للقراية الطويلة",
    "u": "مقالات، كتب"
   }
+ ],
+ "selfhosted": [
+  {
+   "f": "Raqq",
+   "k": "kufi",
+   "w": [
+    400
+   ],
+   "ax": {
+    "MSHQ": [
+     0,
+     100
+    ],
+    "SPAC": [
+     -100,
+     125
+    ],
+    "jstf": [
+     -100,
+     100
+    ]
+   },
+   "lic": "AGPL-3.0",
+   "repo": "aliftype/raqq",
+   "ver": "2.00",
+   "file": "Raqq.ttf",
+   "d": "manuscript Kufic, reviving the undotted hand of third-century AH Qur'ans",
+   "u": "Qur'anic and historical settings, museum and exhibition titling"
+  },
+  {
+   "f": "Qashib",
+   "k": "kufi",
+   "w": [
+    400
+   ],
+   "ax": {
+    "MSHQ": [
+     0,
+     100
+    ],
+    "SPAC": [
+     -100,
+     125
+    ]
+   },
+   "lic": "AGPL-3.0",
+   "repo": "aliftype/qashib",
+   "ver": "2.00",
+   "file": "Qashib.ttf",
+   "d": "manuscript Kufic, wider and more open than Raqq, and dotted",
+   "u": "large headlines with a classical voice, book and album covers"
+  },
+  {
+   "f": "Astrolabe",
+   "k": "kufi",
+   "w": [
+    400
+   ],
+   "ax": {
+    "MSHQ": [
+     0,
+     200
+    ]
+   },
+   "lic": "AGPL-3.0",
+   "repo": "aliftype/astrolabe",
+   "ver": "1.00",
+   "file": "Astrolabe.ttf",
+   "d": "geometric Kufic built on angles, the most legible of the four",
+   "u": "logos, stamps, short headlines, anything that must read at a glance"
+  },
+  {
+   "f": "Rana Kufi",
+   "k": "kufi",
+   "w": [
+    400
+   ],
+   "ax": {
+    "ASCD": [
+     8,
+     12
+    ]
+   },
+   "lic": "AGPL-3.0",
+   "repo": "aliftype/rana-kufi",
+   "ver": "0.002",
+   "file": "RanaKufi.otf",
+   "d": "Fatimid Kufic with ornamented terminals; still at version 0.002",
+   "u": "ornamental titling and marks, not body text"
+  }
  ]
 }

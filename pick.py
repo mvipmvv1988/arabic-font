@@ -6,6 +6,7 @@
     python pick.py --kind naskh         every font in one script family
     python pick.py "Reem Kufi"          one font: real weights, CSS, Latin pair
     python pick.py Cairo --with Inter   a bilingual font stack
+    python pick.py --self               free Arabic faces Google Fonts doesn't host
 """
 import argparse
 import io
@@ -18,6 +19,9 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="repla
 DATA = json.loads((Path(__file__).parent / "fonts.json").read_text(encoding="utf-8"))
 ARABIC = [f for f in DATA["fonts"] if f["s"] == "ar"]
 PAIRS = {p["ar"]: p["en"] for p in DATA["pairs"]}
+# Faces Google Fonts does not host, so there is no <link> — you ship the file.
+# They carry a licence that is not OFL, so the licence is part of the answer.
+SELF = DATA.get("selfhosted", [])
 
 # use case -> (what it is, script kinds, the picks worth defaulting to)
 USES = {
@@ -46,17 +50,18 @@ SAMPLE = "صِفْ خَلْقَ خَوْدٍ كَمِثْلِ الشَّمْسِ
 
 def find(name):
     low = name.strip().lower()
-    for f in DATA["fonts"]:
+    for f in DATA["fonts"] + SELF:
         if f["f"].lower() == low:
             return f
-    hits = [f for f in DATA["fonts"] if low in f["f"].lower()]
+    hits = [f for f in DATA["fonts"] + SELF if low in f["f"].lower()]
     if len(hits) == 1:
         return hits[0]
     if hits:
         print(f"'{name}' matches several: " + ", ".join(h["f"] for h in hits))
     else:
         print(f"'{name}' is not a Google Font with Arabic coverage.")
-        print("Run with --kind or --use to see what is. If the design really needs")
+        print("Run with --kind or --use to see what is, or --self for the free")
+        print("calligraphic faces Google doesn't host. If the design really needs")
         print("this family, check it has Arabic glyphs before using it for Arabic.")
     return None
 
@@ -86,8 +91,66 @@ def common_weights(f):
 GENERIC = {"naskh": "serif", "ruqaa": "serif", "nastaliq": "serif",
            "mono": "monospace"}
 
+# The axes these calligraphic faces ship instead of a weight axis.
+AXES = {
+    "MSHQ": "mashq: stretches the letters themselves — classical emphasis",
+    "SPAC": "letter spacing, built into the font so the joins survive it",
+    "jstf": "justification: the font stretches words to fill a line",
+    "ASCD": "ascender height, for stacking ornamented lines",
+}
+
+
+def show_self(f):
+    """A face you host yourself: the @font-face, the axes, and the licence."""
+    print(f"\n{f['f']}")
+    print("-" * len(f["f"]))
+    print(f"script family : {f['k']}")
+    print(f"licence       : {f['lic']}   (NOT the OFL every Google font uses)")
+    print(f"source        : github.com/{f['repo']}, release {f['ver']}")
+    print(f"file to ship  : {f['file']}")
+    print(f"what it is    : {f['d']}")
+    print(f"use it for    : {f['u']}")
+    print("weights       : 400 only — there is no bold cut")
+    if f.get("ax"):
+        print("\nvariable axes (this is how you emphasise, instead of faking a bold):")
+        for tag, (lo, hi) in f["ax"].items():
+            print(f"  {tag:5} {lo} .. {hi}   {AXES.get(tag, '')}")
+
+    print(f"""
+/* Google Fonts does not serve this family, so download the release above,
+   put the file beside your CSS, and declare it yourself. */
+@font-face {{
+  font-family: "{f['f']}";
+  src: url("/fonts/{f['file']}") format("{'opentype' if f['file'].endswith('.otf') else 'truetype'}");
+  font-weight: 400;
+  font-display: swap;
+}}
+
+font-family: "{f['f']}", sans-serif;
+line-height: 1.7;
+letter-spacing: 0;   /* never track Arabic — it breaks the joins */""")
+    if "MSHQ" in f.get("ax", {}):
+        lo, hi = f["ax"]["MSHQ"]
+        print(f'font-variation-settings: "MSHQ" {hi // 5};'
+              f"   /* mashq: {lo} is unstretched, {hi} draws a long kashida.")
+        print(f"                                        Half the range is already a")
+        print(f"                                        banner — raise it slowly. */")
+    print(f"""
+{f['f']} has no Latin glyphs. For bilingual text put a Latin family first:
+font-family: "Inter", "{f['f']}", sans-serif;
+
+{f['lic']} is a copyleft licence, not the OFL. Using the font on a page or in
+a design is fine, but keep the licence file with it and credit
+github.com/{f['repo']}. If you modify the font, your modified font must stay
+under {f['lic']} too. When a client needs a permissive licence, pick an OFL
+family from the Google Fonts index instead.
+
+check it renders: {SAMPLE}""")
+
 
 def show_font(f, latin=None):
+    if f.get("lic"):
+        return show_self(f)
     print(f"\n{f['f']}")
     print("-" * len(f["f"]))
     print(f"script family : {f['k']}")
@@ -145,6 +208,7 @@ def overview():
     print("\n  python pick.py --use ui          candidates for one use case")
     print("  python pick.py --kind naskh      a whole script family")
     print("  python pick.py \"Reem Kufi\"       one font, with ready CSS")
+    print(f"  python pick.py --self            {len(SELF)} calligraphic faces you host yourself")
 
 
 def main():
@@ -153,11 +217,20 @@ def main():
     ap.add_argument("--with", dest="latin", help="Latin family to pair with")
     ap.add_argument("--use", choices=sorted(USES))
     ap.add_argument("--kind", choices=sorted({f["k"] for f in ARABIC}))
+    ap.add_argument("--self", dest="selfhosted", action="store_true")
     ap.add_argument("-h", "--help", action="store_true")
     a = ap.parse_args()
 
     if a.help:
         print(__doc__)
+    elif a.selfhosted:
+        print("\nFree Arabic faces Google Fonts does not host")
+        print("-" * 44)
+        print("These are calligraphic revivals, one weight each, with a mashq axis")
+        print("instead of a bold. You download the file and ship it yourself, and")
+        print("their licence is copyleft, not the OFL. Name one to get its CSS.\n")
+        for f in SELF:
+            print(f"  {f['k']:6} {f['f']:12} {f['lic']:10} {f['d']}")
     elif a.font:
         f = find(a.font)
         if f:
@@ -186,6 +259,10 @@ def _selftest():
                    "&display=swap"), url
     assert find("Inter")["s"] == "en"       # Latin families are findable for --with
     assert find("Nonesuch Font") is None
+    assert len(SELF) == 4, len(SELF)
+    raqq = find("Raqq")
+    assert raqq["lic"] == "AGPL-3.0" and "MSHQ" in raqq["ax"]
+    assert "lic" not in find("Cairo")       # a Google family never claims a licence
     print("ok")
 
 

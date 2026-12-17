@@ -1,6 +1,6 @@
 ---
 name: arabic-fonts
-description: Choose and wire up the right Arabic webfont, and get Arabic typography right in CSS. Use this skill whenever a design, page, app, slide, poster, subtitle, chart or video will show Arabic (or Persian/Farsi, Urdu, Kurdish, Pashto) text — even when the user never says "font". Also use it when Arabic text renders in the wrong face, falls back to a system font, looks cramped or blurry, when picking a font to pair with a Latin one for a bilingual layout, or when deciding between naskh, kufi, ruqaa, nastaliq and sans for Arabic. Most Google Fonts have no Arabic glyphs at all, so Arabic silently falls back and the design breaks; this skill carries the index of the 58 that actually do, with their real weights, plus the RTL rules that differ from Latin.
+description: Choose and wire up the right Arabic webfont, and get Arabic typography right in CSS. Use this skill whenever a design, page, app, slide, poster, subtitle, chart or video will show Arabic (or Persian/Farsi, Urdu, Kurdish, Pashto) text — even when the user never says "font". Also use it when Arabic text renders in the wrong face, falls back to a system font, looks cramped or blurry, when picking a font to pair with a Latin one for a bilingual layout, or when deciding between naskh, kufi, ruqaa, nastaliq and sans for Arabic. Most Google Fonts have no Arabic glyphs at all, so Arabic silently falls back and the design breaks; this skill carries the index of the 58 that actually do, with their real weights, plus four self-hosted calligraphic Kufic faces for Quranic and historical work, and the RTL rules that differ from Latin.
 license: MIT
 ---
 
@@ -176,13 +176,56 @@ rather than trusting that the stylesheet loaded:
    name, a URL) doesn't flip the punctuation to the wrong end. That's a `dir`
    problem, not a font problem — wrap it in `<bdi>`.
 
+## 6. When Google Fonts isn't enough: the faces you host yourself
+
+Google Fonts has no real calligraphic Kufic. If the brief is a Qur'anic page, a
+museum title, a historical mark or anything that should look written rather than
+typeset, the index carries four faces that Google does not serve. Run
+`python pick.py --self` to list them, or name one to get its CSS.
+
+They work differently from everything above, in three ways that matter:
+
+- **You ship the file.** There is no `<link>`. Download the release named in the
+  entry, put the file next to your CSS and write the `@font-face` yourself — the
+  picker prints it. Keep the licence file beside the font.
+- **There is no bold. There is mashq.** These faces have one weight and a
+  variable axis called `MSHQ`, which stretches the connecting strokes between
+  letters — the kashida a calligrapher draws to emphasise a word or fill a line.
+  Use `font-variation-settings: "MSHQ" <n>` for emphasis instead of
+  `font-weight: 700`, which would only fake a bold and thicken the joins
+  unevenly. Raise it slowly: half the range already reads as a banner, not as
+  text. Some of them also carry `SPAC` (spacing that keeps the joins) and `jstf`
+  (the font stretches words to justify a line) — real typographic controls, not
+  decoration.
+- **The licence is copyleft, not OFL.** All four are AGPL-3.0. Using them on a
+  page or in a design is fine; keep the licence file, credit the source
+  repository, and if you modify the font your modified font stays AGPL too. When
+  a client's legal team needs a permissive licence, stay in the Google Fonts
+  index, where almost everything is OFL.
+
+Two more things about this shelf, learned by rendering them rather than reading
+about them:
+
+- **Early manuscript Kufic has no dots.** Raqq revives a third-century-AH hand
+  that genuinely wrote without them. That is the face working correctly, not a
+  broken font — but it also means ordinary readers will struggle, so keep it for
+  display.
+- **Check the joins before you adopt any font from outside this index.** Some
+  free Arabic faces are built for the Graphite engine, which browsers do not
+  support; SIL's Awami Nastaliq is the common example. In a browser every letter
+  stands alone and the word falls apart. It is excellent in print and in Blender,
+  and unusable on a page — and nothing warns you. Set a word whose letters must
+  all connect (`مكتبة`) and look at it.
+
 ## Files
 
 | File | What it holds |
 |---|---|
-| `fonts.json` | the index: 130 families, the 58 with Arabic, their real weights, and 12 Arabic+Latin pairs |
+| `fonts.json` | the index: 130 families, the 58 with Arabic, their real weights, 12 Arabic+Latin pairs, and 4 self-hosted calligraphic faces |
 | `pick.py` | the picker — use cases, filters, ready-to-paste CSS and font stacks |
 | `build.py`, `index.html` | an optional visual specimen page of the whole index |
 
-The font files themselves are not in here. They're served by Google Fonts, each
-under its own licence — almost all SIL OFL, which permits commercial use.
+The font files themselves are not in here. The 58 are served by Google Fonts,
+each under its own licence — almost all SIL OFL, which permits commercial use.
+The four in section 6 you download from the repositories the index names, under
+AGPL-3.0.
