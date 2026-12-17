@@ -13,6 +13,28 @@ ship, and what is this one good for?" — so this is that list, built by hand.
 
 ## Use it
 
+**As a Claude skill** — this repository is also an installable skill (`SKILL.md`). Clone it into your
+skills folder and your agent stops guessing at Arabic typography:
+
+```
+git clone https://github.com/mvipmvv1988/arabic-google-fonts ~/.claude/skills/arabic-fonts
+```
+
+It then knows which families contain Arabic at all, which weights really exist, how to build a
+bilingual font stack so each script gets the right face, and the RTL rules that differ from Latin
+(no `letter-spacing` on Arabic, no italics, more line-height). Works in any agent that reads
+`SKILL.md`.
+
+**The picker** — `pick.py`, no dependencies:
+
+```
+python pick.py                      # use-case table and safe picks
+python pick.py --use ui             # candidates for one use case
+python pick.py --kind naskh         # a whole script family
+python pick.py "Reem Kufi"          # one font: real weights and ready CSS
+python pick.py Cairo --with Inter   # a bilingual font stack, built correctly
+```
+
 **The page** — open `index.html`. Live samples in every family, filter by script and kind, search,
 and a copy button that gives you the exact `@import` with that family's real weights.
 
