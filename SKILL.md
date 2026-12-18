@@ -1,5 +1,5 @@
 ---
-name: arabic-fonts
+name: arabic-font
 description: Choose and wire up the right Arabic webfont, and get Arabic typography right in CSS. Use this skill whenever a design, page, app, slide, poster, subtitle, chart or video will show Arabic (or Persian/Farsi, Urdu, Kurdish, Pashto) text — even when the user never says "font". Also use it when Arabic text renders in the wrong face, falls back to a system font, looks cramped or blurry, when picking a font to pair with a Latin one for a bilingual layout, or when deciding between naskh, kufi, ruqaa, nastaliq and sans for Arabic. Most Google Fonts have no Arabic glyphs at all, so Arabic silently falls back and the design breaks; this skill carries the index of the 58 that actually do, with their real weights, plus seven self-hosted faces Google does not serve — calligraphic Kufic for Quranic and historical work, a modern Kufic variable family, a pixel face, and the Islamic honorific ligatures — and the RTL rules that differ from Latin.
 license: MIT
 ---
