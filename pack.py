@@ -5,7 +5,7 @@ Agensi runs each script alone from a temporary file, so a packaged script
 cannot read fonts.json beside it. Here the index is inlined into pick.py; the
 repo copy keeps reading the file, which index.html and build.py also use.
 
-    python pack.py            ->  dist/arabic-fonts.zip
+    python pack.py            ->  dist/arabic-font.zip
 """
 import json
 import zipfile
@@ -41,9 +41,9 @@ for old, new in [
     assert old in skill, old[:40]
     skill = skill.replace(old, new)
 
-out = HERE / "dist" / "arabic-fonts.zip"
+out = HERE / "dist" / "arabic-font.zip"
 out.parent.mkdir(exist_ok=True)
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-    z.writestr("arabic-fonts/SKILL.md", skill)
-    z.writestr("arabic-fonts/pick.py", packed)
+    z.writestr("arabic-font/SKILL.md", skill)
+    z.writestr("arabic-font/pick.py", packed)
 print(f"{out}  ({out.stat().st_size // 1024} KB)")
