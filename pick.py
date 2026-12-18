@@ -224,7 +224,7 @@ def show_list(fonts, title):
 
 
 def overview():
-    print("Arabic Google Fonts — 58 families that actually contain Arabic\n")
+    print("Arabic font — 58 Google families that actually contain Arabic\n")
     print(f"{'use':10} {'what it is':42} picks")
     print("-" * 100)
     for key, (what, _kinds, picks) in USES.items():

@@ -25,7 +25,7 @@ PAGE = """<!doctype html>
 <html lang="ar">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Arabic Google Fonts</title>
+<title>Arabic font</title>
 __LINKS__
 <style>
 :root {

@@ -1,4 +1,4 @@
-# Arabic Google Fonts
+# Arabic font
 
 Every Arabic-capable family on Google Fonts, described and sorted, in one JSON file and one browsable page.
 
@@ -18,7 +18,7 @@ ship, and what is this one good for?" — so this is that list, built by hand.
 skills folder and your agent stops guessing at Arabic typography:
 
 ```
-git clone https://github.com/mvipmvv1988/arabic-google-fonts ~/.claude/skills/arabic-fonts
+git clone https://github.com/mvipmvv1988/arabic-font ~/.claude/skills/arabic-fonts
 ```
 
 It then knows which families contain Arabic at all, which weights really exist, how to build a
