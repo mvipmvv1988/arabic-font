@@ -22,6 +22,7 @@ for i in range(0, len(families), 15):
     links.append(f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?{q}&display=swap">')
 
 PAGE = """<!doctype html>
+<html lang="ar">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Arabic Google Fonts</title>
